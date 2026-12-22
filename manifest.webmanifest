@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Remis Claudio",
+  "short_name": "Remis Claudio",
+  "description": "Viajes en Mar del Plata y a otras localidades. Pedí tu viaje por WhatsApp.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff9f73",
+  "theme_color": "#ff9f73",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remis Claudio</title>
+<meta name="description" content="Viajes en Mar del Plata y a otras localidades. Pedí tu viaje por WhatsApp.">
+<!-- Para que Google no muestre la página. Borrá esta línea si querés que aparezca en el buscador. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Remis Claudio">
+<meta property="og:description" content="Viajes en Mar del Plata y a otras localidades. Pedí tu viaje por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#ff9f73">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Remis Claudio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<style>
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--tinta:#3b1730;--mar:#0a6670}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--tinta)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;font:500 17px/1.45 Nunito,"Segoe UI",sans-serif;color:var(--tinta);background:linear-gradient(#ff9f73,#ffd597)}
+main{position:relative;z-index:1;flex:1 0 auto;width:100%;max-width:520px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 32px;display:flex;flex-direction:column;gap:20px}
+header strong{display:block;font-size:26px;line-height:1.2;font-weight:900}
+form{padding:24px 20px;border-radius:20px;background:#fff;display:flex;flex-direction:column;gap:16px}
+.barra{height:8px;margin-bottom:8px;border-radius:4px;background:#ffe0bd;overflow:hidden}
+.barra div{height:8px;width:34%;border-radius:4px;background:var(--mar);transition:width .25s}
+p{margin:0}
+.paso{font-size:15px;font-weight:700}
+section{display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(32px,9vw,42px);line-height:1.05;font-weight:900;text-wrap:balance}
+h1:focus{outline:none}
+.campo{display:flex;flex-direction:column;gap:5px}
+label{font-weight:700}
+input{font:inherit;color:var(--tinta)}
+.campo input{width:100%;min-height:50px;padding:0 14px;border:2px solid var(--tinta);border-radius:12px;background:#fff}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.dos input{padding:0 10px;appearance:none;-webkit-appearance:none}
+input::placeholder{color:#75606f;opacity:1}
+.tilde{display:flex;align-items:center;gap:12px;min-height:44px}
+.tilde input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--mar)}
+.botones{display:flex;gap:12px}
+.boton{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 12px;border:2px solid var(--tinta);border-radius:12px;background:#fff;color:var(--tinta);font:800 20px/1.2 Nunito,"Segoe UI",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.lleno{flex-grow:2;border-color:var(--mar);background:var(--mar);color:#fff}
+.resumen{padding:14px 16px;border-radius:12px;background:#ffeedb;white-space:pre-line;overflow-wrap:anywhere}
+.chica{font-size:15px}
+.aviso{font-weight:700;color:#a32318}
+.aviso:empty{display:none}
+.instalar{align-self:center;min-height:48px;padding:0 20px;border:2px solid var(--tinta);border-radius:12px;background:transparent;color:var(--tinta);font:800 17px/1.2 Nunito,"Segoe UI",sans-serif;cursor:pointer}
+.ayuda{padding:14px 16px;border-radius:12px;background:#fff}
+:focus-visible{outline:3px solid var(--mar);outline-offset:2px}
+.paisaje{display:block;flex:none;width:100%;height:clamp(220px,34vw,400px);margin-top:clamp(-260px,calc((760px - 100vw)*.7),0px)}
+@media(prefers-reduced-motion:reduce){.barra div{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Remis Claudio</strong>Viajes en Mar del Plata y a otras localidades</header>
+
+<form id="pedido" novalidate>
+<div>
+<div class="barra" aria-hidden="true"><div id="avance"></div></div>
+<p class="paso">Paso <span id="numero">1</span> de 3</p>
+</div>
+
+<section data-paso="1">
+<h1 tabindex="-1">¿A dónde te llevo?</h1>
+<div class="campo"><label for="desde">¿Desde dónde?</label><input id="desde" type="text" placeholder="Calle y altura" maxlength="150" autocomplete="off" enterkeyhint="next"></div>
+<div class="campo"><label for="hasta">¿Hasta dónde?</label><input id="hasta" type="text" placeholder="Dirección, lugar o ciudad" maxlength="150" autocomplete="off" enterkeyhint="next"></div>
+<div class="botones"><button type="submit" class="boton lleno">Seguir</button></div>
+</section>
+
+<section data-paso="2" hidden>
+<h1 tabindex="-1">¿Cuándo viajás?</h1>
+<div class="dos">
+<div class="campo"><label for="dia">Día</label><input id="dia" type="date"></div>
+<div class="campo"><label for="hora">Hora</label><input id="hora" type="time"></div>
+</div>
+<p>Si todavía no sabés la hora, dejala vacía y la arreglan por WhatsApp.</p>
+<label class="tilde" for="vuelta"><input id="vuelta" type="checkbox">También necesito la vuelta</label>
+<div class="botones"><button type="button" class="boton volver">Volver</button><button type="submit" class="boton lleno">Seguir</button></div>
+</section>
+
+<section data-paso="3" hidden>
+<h1 tabindex="-1">¿Cómo te llamás?</h1>
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" type="text" maxlength="60" autocomplete="given-name" enterkeyhint="send"></div>
+<p class="resumen" id="resumen"></p>
+<a class="boton lleno" id="enviar" href="#" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+<button type="button" class="boton volver">Volver</button>
+<p class="chica">Se abre WhatsApp con el pedido escrito. Claudio te responde con el precio.</p>
+</section>
+
+<p class="aviso" id="aviso" role="alert"></p>
+</form>
+
+<button type="button" class="instalar" id="instalar" hidden>Instalar como app</button>
+<p class="ayuda" id="ayuda" role="status" hidden>En iPhone, abrí esta página en Safari, tocá Compartir y elegí “Agregar a inicio”.</p>
+</main>
+
+<svg class="paisaje" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Atardecer sobre el mar, con un faro y un auto en la ruta">
+<circle cx="560" cy="160" r="84" fill="#fff0c2"></circle>
+<path d="M0 170h1200v170H0z" fill="#0f7f8a"></path>
+<path d="M0 232h1200v110H0z" fill="#0a6670"></path>
+<path d="M488 184h144M508 200h104M532 216h60M548 246h34" stroke="#ffe0a3" stroke-width="7" stroke-linecap="round"></path>
+<path d="M60 200h70M210 262h90M330 206h60M880 196h70M960 262h60M700 268h80M90 292h60" stroke="#58aeb4" stroke-width="4" stroke-linecap="round"></path>
+<path d="M760 340q30-84 110-96 90-18 160-14 90 0 170-26v136z" fill="#8a3f4c"></path>
+<path d="M840 340q50-60 140-62 120 0 220-30v92z" fill="#6e2d41"></path>
+<g transform="translate(66 0)"><path d="M812 246l10-156h36l10 156z" fill="#ffffff"></path>
+<path d="M844 90h14l10 156h-20z" fill="#e6d3d3"></path>
+<path d="M819 134h42l3 34h-47zM815 200h50l3 32h-55z" fill="#d9483b"></path>
+<path d="M812 82h56v10h-56zM822 58h36v24h-36z" fill="#3b1730"></path><path d="M828 62h24v18h-24z" fill="#ffe28a"></path><path d="M816 58l24-20 24 20z" fill="#d9483b"></path></g>
+<path d="M0 328h1200v72H0z" fill="#3b1730"></path>
+<path d="M0 380h1200" stroke="#ffd597" stroke-width="5" stroke-dasharray="44 32"></path>
+<g transform="translate(330 140) scale(.47)"><path d="M372 432Q360 378 388 366L440 354Q486 288 538 280H640Q684 282 734 350L806 364Q836 372 834 418L832 440H376Z" fill="#ffffff"></path>
+<path d="M371 408H835L832 440H376Z" fill="#cfd9e3"></path>
+<path d="M464 352Q502 304 540 299H578V352ZM592 299H636Q668 303 706 352H592Z" fill="#24425c"></path>
+<path d="M500 352l36-53h22l-36 53zM622 352l24-52 14 8-20 44z" fill="#5d8aa8"></path>
+<path d="M585 296V432M462 356Q456 390 470 420M712 356Q724 384 712 420" fill="none" stroke="#a9b7c5" stroke-width="3"></path>
+<path d="M546 372h22M676 372h22" stroke="#7e8d9d" stroke-width="5" stroke-linecap="round"></path>
+<path d="M800 374q26 2 30 20l-24-2z" fill="#ffe28a"></path>
+<path d="M372 380l18-2v20l-20 2z" fill="#d9583b"></path>
+<path d="M716 344q-2-16 14-14l6 16z" fill="#cfd9e3"></path>
+<path d="M418 440a50 50 0 0 1 100 0zM690 440a50 50 0 0 1 100 0z" fill="#223045"></path>
+<g fill="#14202f"><circle cx="468" cy="438" r="38"></circle><circle cx="740" cy="438" r="38"></circle></g>
+<g fill="#c3ced9"><circle cx="468" cy="438" r="22"></circle><circle cx="740" cy="438" r="22"></circle></g>
+<g fill="#6b7b8c"><circle cx="468" cy="438" r="7"></circle><circle cx="740" cy="438" r="7"></circle></g>
+</g>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
